@@ -1,0 +1,43 @@
+ADD:
+	: It can get the data from any url while copy does not:  # ADD  https://www.example.com    /var/www/html
+        : It can extract compressed data. # ADD	app.tar.xz	/var/www/html
+
+COPY: 
+	: It tranfer file between two stages.
+	: It can't copy data from any url and decompressed as well.
+	
+
+WORKDIR:
+	: It set permanet current working in the continer.
+        : u don't  required to run cd command everytime	
+	: # WORKDIR	/app
+
+ENV:
+	: ENVIRONMENT, if we are having some complicated value or changable value and which we don't want to write it: then we can store that complicated value in ENV.
+	: # ENV	  port 8080
+	: We can't override while creating image environment
+	: Once image completely build then all variable retian in the container.
+
+ARG:
+	: We can pass custom value while executing dockerfile.
+	: ARG value does not injected in the container, they just come in the picture while building images.
+	: # ARG  BASE
+            FROM  ${BASE}
+        
+	  # docker build -t apache  . --build-arg=BASE=v1.3
+
+USER:
+	:service account
+	 # USER  apache
+
+	:Note: when we do not mention "USER" Parameter in Dockerfile. so container start in root.
+
+
+#Q: "RUN" vs "CMD"
+#Q what is shell mode and command mode:
+
+
+
+
+
+

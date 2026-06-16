@@ -1,0 +1,28 @@
+Script started on 2026-06-16 11:51:23+05:30 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="168" LINES="46"]
+]0;root@doc-ans:~[?2004h[root@doc-ans ~]# ls
+[?2004lanaconda-ks.cfg  [0m[01;34mcode[0m  [01;34mdocker[0m  [01;34mgit[0m  [01;34minventory[0m  [01;34mplaybooks[0m  typescript
+]0;root@doc-ans:~[?2004h[root@doc-ans ~]# cat inventory/hosts.ini 
+[?2004l[webservers]
+192.168.1.25	ansible_user=ram	ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+]0;root@doc-ans:~[?2004h[root@doc-ans ~]# 
+[?2004l]0;root@doc-ans:~[?2004h[root@doc-ans ~]# cat playbooks/ssh_practical.yaml 
+[?2004l- name: SSH Practical Demo
+  hosts: webservers
+  tasks:
+    - name: Run uptime command via ssh
+      ansible.builtin.command: uptime
+
+    - name: Copy a file to remote server
+      ansible.builtin.copy:
+        src: /home/vinay/test.txt
+        dest: /home/ram/test.txt
+        mode: '0644'
+
+    - name: Execute a custom shell command
+      ansible.builtin.shell: echo "hello from ansible via SSH" >> /home/ram/ansible_demo.txt
+]0;root@doc-ans:~[?2004h[root@doc-ans ~]# 
+[?2004l]0;root@doc-ans:~[?2004h[root@doc-ans ~]# exit
+[?2004lexit
+
+Script done on 2026-06-16 11:51:46+05:30 [COMMAND_EXIT_CODE="0"]
